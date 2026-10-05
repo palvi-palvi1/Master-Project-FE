@@ -4,8 +4,8 @@ function Navbar() {
     return (
         <nav>
             <div>
-                <Link to="/">HomePage</Link>
-                <Link to="/About">AboutPage</Link>
+                <Link to="/">Home</Link>
+                <Link to="/About">About</Link>
             </div>
         </nav>
     );
