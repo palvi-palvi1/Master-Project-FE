@@ -1,6 +1,9 @@
 import heroBg from '../assets/BusHero.jpg';
+import {useParams} from "react-router-dom";
+
 
 const FrontHome = () => {
+    const { origin, destination} = useParams();
     return (
         <div className="relative w-full">
             <div
@@ -16,7 +19,7 @@ const FrontHome = () => {
                     </p>
 
                     <h1 className="text-[42px] lg:text-[-50px] font-normal font-serif leading-none text-[#000000] whitespace-nowrap">
-                        Buses from Shimla to Manali
+                        Buses from {origin} to {destination}
                     </h1>
 
                     <p className="text-[18px] font-normal text-[#000000] mt-1">

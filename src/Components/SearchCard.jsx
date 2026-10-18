@@ -1,14 +1,16 @@
 import { useState} from "react";
-import { Link } from "react-router-dom";
 import { MapPin, Search } from 'lucide-react';
+import {useNavigate} from "react-router-dom";
 
 const SearchCard = () => {
     const [ origin, setOrigin] = useState('');
     const [ destination, setDestination] = useState('');
+    const navigate = useNavigate();
 
     const handleSearch = (e) => {
         e.preventDefault();
         console.log("Origin:", origin, "Destination:", destination);
+        navigate(`/bus-results/${(origin)}/${(destination)}`);
 
 
     }
@@ -54,7 +56,6 @@ const SearchCard = () => {
                 </div>
 
                 <div className="w-full md:w-auto">
-                    <Link to="/bus-results">
                     <button
                         type="submit"
                         className="w-full md:w-auto bg-[#0B3E37] text-white px-7 py-3 rounded-xl font-medium text-sm flex items-center justify-center space-x-2.5 hover:bg-[#072a25] active:scale-[0.99] transition-all cursor-pointer shadow-sm h-11.5">
@@ -63,7 +64,6 @@ const SearchCard = () => {
                             Search Buses
                         </span>
                     </button>
-                    </Link>
                 </div>
 
             </form>
