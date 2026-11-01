@@ -1,10 +1,10 @@
 import React from 'react';
-
+import RoutePageHeroSection from "../Components/RoutePageHeroSection.jsx";
 const RouteDetail = () => {
 
     return (
         <div>
-            <h1>Welcome to Route Detail Page</h1>
+            <RoutePageHeroSection/>
         </div>
     );
 };
