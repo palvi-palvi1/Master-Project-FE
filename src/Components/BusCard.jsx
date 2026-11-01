@@ -19,11 +19,15 @@ const BusCard = () => {
 
     return (
         <div className="max-w-350 mx-auto p-4">
-            <h2 className="text-3xl font-serif font-bold text-black mb-6">
-                Available Buses
-            </h2>
 
-            {buses.map(bus => (
+            {buses.length === 0 ? (
+                <div className="bg-white border border-gray-200 rounded-xl p-8 text-center shadow-sm">
+                    <p className="text-lg font-medium text-gray-600">
+                        No bus available for this route.
+                    </p>
+                </div>
+            ) : (
+                buses.map(bus => (
                 <div key={bus._id} className="bg-white border border-gray-300 rounded-xl p-4 mb-4 flex items-center justify-between shadow-sm">
 
                     <div className="flex items-center space-x-4">
@@ -64,7 +68,7 @@ const BusCard = () => {
                     </div>
 
                 </div>
-            ))}
+                )))}
 
         </div>
     );
