@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { MapPin, Search } from 'lucide-react';
 import { Link } from "react-router-dom";
+import { MapPin, Search } from 'lucide-react';
 
 function SearchCard() {
     const [origin, setOrigin] = useState("");
     const [destination, setDestination] = useState("");
+
     return (
         <div className="w-full max-w-300 mx-auto px-4 -mt-13 relative z-20">
-
-            <form  className="bg-white rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.08)] p-6 md:p-8 flex flex-col md:flex-row items-end gap-5 border border-gray-100">
+            <form className="bg-white rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.08)] p-6 md:p-8 flex flex-col md:flex-row items-end gap-5 border border-gray-100">
 
                 <div className="flex-1 w-full flex flex-col space-y-1.5">
                     <label className="text-[12px] font-semibold text-gray-700 tracking-wide">
@@ -38,7 +38,7 @@ function SearchCard() {
                             <input
                                 type="text"
                                 value={destination}
-                                onChange={(e) =>setDestination(e.target.value)}
+                                onChange={(e) => setDestination(e.target.value)}
                                 placeholder="Enter destination city"
                                 className="w-full text-sm outline-none text-gray-800 bg-transparent font-normal"
                             />
@@ -48,12 +48,13 @@ function SearchCard() {
 
                 <div className="w-full md:w-auto">
                     <Link
-                        to={`/bus-route/{origin}/{destination}`}
-                        className="w-full md:w-auto bg-[#0B3E37] text-white px-7 py-3 rounded-xl font-medium text-sm flex items-center justify-center space-x-2.5 hover:bg-[#072a25] active:scale-[0.99] transition-all cursor-pointer shadow-sm h-11.5">
+                        to={`/bus-results/${origin}/${destination}`}
+                        className="w-full md:w-auto bg-[#0B3E37] text-white px-7 py-3 rounded-xl font-medium text-sm flex items-center justify-center space-x-2.5 hover:bg-[#072a25] active:scale-[0.99] transition-all cursor-pointer shadow-sm h-11.5"
+                    >
                         <Search className="w-4 h-4 stroke-[2.5]" />
                         <span className="font-semibold">
-            Search Buses
-        </span>
+                            Search Buses
+                        </span>
                     </Link>
                 </div>
 

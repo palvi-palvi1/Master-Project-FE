@@ -5,9 +5,8 @@ import SearchCard from "../Components/SearchCard.jsx";
 const BusResultsPage = () => {
     return (
         <div>
-            <BusResultHeroSection/>
-            <SearchCard/>
-
+            <BusResultHeroSection />
+            <SearchCard />
         </div>
     );
 };
