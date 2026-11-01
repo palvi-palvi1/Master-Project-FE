@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import axios from 'axios';
 import {useParams} from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const BusCard = () => {
     const [buses, setBuses] = useState([]);
@@ -61,10 +62,13 @@ const BusCard = () => {
                             <p className="text-xs text-gray-500">per seat</p>
                         </div>
 
-                        <button className="bg-[#003E37] text-white text-sm font-semibold px-4 py-2.5 rounded-lg flex items-center space-x-2 cursor-pointer">
+                        <Link
+                            to={`/route-detail/${origin}/${destination}`}
+
+                            className="bg-[#003E37] text-white text-sm font-semibold px-4 py-2.5 rounded-lg flex items-center space-x-2 cursor-pointer">
                             <span>View Details</span>
                             <ArrowRight className="w-4 h-4" />
-                        </button>
+                        </Link>
                     </div>
 
                 </div>
