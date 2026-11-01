@@ -22,11 +22,11 @@ const ValueBadgeCard = () => {
                     <p className="font-bold text-gray-900 text-sm"> Wide Range of <br /> Bus Options</p>
                 </div>
 
-                <div className="flex flex-col item-center text-center">
+                <div className="flex flex-col items-center text-center">
                     <div className="w-16 h-16 rounded-full bg-[#E3EFEA] flex items-center justify-center m-3">
                         <Heart className="w-8 h-8 text-[#0B3E37] stroke-1"/>
                     </div>
-                    <p className="font-bold text-gray-900 text-sm">Customer  <br /> Satisfaction</p>
+                    <p className="font-bold text-gray-900 text-sm">Customer <br /> Satisfaction</p>
                 </div>
 
             </div>
