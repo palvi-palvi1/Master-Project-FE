@@ -2,16 +2,19 @@ import { Route, Routes } from 'react-router-dom';
 import HomePage from './Pages/HomePage';
 import AboutPage from './Pages/AboutPage';
 import NavBar from './Components/NavBar';
+import BusResultsPage from './Pages/BusResultsPage';
 
 function App() {
-  return (
-      <div>
-        <NavBar/>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
-        </Routes>
-      </div>
-  );
+    return (
+        <div>
+            <NavBar />
+            <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/bus-results/:origin/:destination" element={<BusResultsPage />} />
+            </Routes>
+        </div>
+    );
 }
+
 export default App;
