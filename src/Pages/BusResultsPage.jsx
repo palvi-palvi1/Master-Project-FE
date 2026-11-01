@@ -10,9 +10,6 @@ const BusResultsPage = () => {
             <BusResultHeroSection/>
             <SearchCard/>
             <BusCard/>
-
-            <BusResultHeroSection />
-            <SearchCard />
         </div>
     );
 };

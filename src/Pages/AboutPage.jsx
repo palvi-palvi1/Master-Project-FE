@@ -1,10 +1,12 @@
 import React from 'react';
-
+import AboutHeroSection from "../Components/AboutHeroSection.jsx";
 const AboutPage = () => {
     return (
         <div>
-            <h1>Welcome to the AboutPage</h1>
+            <AboutHeroSection/>
+
         </div>
     );
-}
+};
+
 export default AboutPage;
