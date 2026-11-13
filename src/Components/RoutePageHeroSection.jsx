@@ -21,7 +21,7 @@ const BusResultHeroSection = () => {
                     </h1>
 
                     <p className="text-[18px] font-normal text-[#000000] mt-1">
-                        Explore the scenic route from Shimla to Manali on the map <br/> and view key details about your journey.                    </p>
+                        Explore the scenic route from {origin} to {destination} on the map <br/> and view key details about your journey.                    </p>
                 </div>
             </div>
         </div>
