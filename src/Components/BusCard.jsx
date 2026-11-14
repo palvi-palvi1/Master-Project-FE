@@ -87,7 +87,6 @@ const resolveCityId = (cities, value) => {
     return city ? String(city.ID ?? city.id) : null;
 };
 
-// Expand buses so passengers can also board/alight at intermediate stops along a bus route
 const expandBusSegments = (buses, cities) => {
     const segments = [];
 
@@ -147,14 +146,12 @@ const expandBusSegments = (buses, cities) => {
     return segments;
 };
 
-// Textbook Dijkstra's Algorithm with earlier-arrival tie-breaking
 const dijkstraBusRoute = (segments, start, end) => {
     const distances = {};
     const arrivalAt = {};
     const previous = {};
     const visited = new Set();
 
-    // 1. Initialize all city vertices to Infinity
     segments.forEach((seg) => {
         distances[String(seg.origin)] = Infinity;
         distances[String(seg.destination)] = Infinity;
@@ -166,7 +163,6 @@ const dijkstraBusRoute = (segments, start, end) => {
     arrivalAt[start] = null;
 
     while (true) {
-        // 2. Pick unvisited city with smallest cumulative distance
         let current = null;
         let smallestDist = Infinity;
 
@@ -180,7 +176,6 @@ const dijkstraBusRoute = (segments, start, end) => {
         if (current === null || current === end) break;
         visited.add(current);
 
-        // 3. Relax outgoing bus edges
         segments.forEach((seg) => {
             const from = String(seg.origin);
             const to = String(seg.destination);
@@ -199,7 +194,6 @@ const dijkstraBusRoute = (segments, start, end) => {
 
             const arrival = departure + seg.durationMinutes;
 
-            // Standard Dijkstra edge relaxation + earlier-arrival tie-breaker
             const candidateDist = distances[current] + dist;
             if (
                 candidateDist < distances[to] ||
@@ -214,7 +208,6 @@ const dijkstraBusRoute = (segments, start, end) => {
 
     if (distances[end] === Infinity) return null;
 
-    // 4. Reconstruct shortest path
     const legs = [];
     let step = end;
     while (previous[step]) {
@@ -279,7 +272,6 @@ const BusCard = () => {
         const segments = expandBusSegments(buses, cities);
         const journeys = [];
 
-        // 1. Direct buses
         const directMatches = segments.filter(
             (seg) => String(seg.origin) === start && String(seg.destination) === end
         );
@@ -309,7 +301,6 @@ const BusCard = () => {
             });
         });
 
-        // 2. Dijkstra shortest connecting route
         const connection = dijkstraBusRoute(segments, start, end);
         if (connection) {
             const steps = [];
@@ -380,7 +371,6 @@ const BusCard = () => {
                                 key={`${journey.type}-${index}`}
                                 className="bg-white border border-gray-200 rounded-2xl shadow-sm p-5"
                             >
-                                {/* SUMMARY HEADER */}
                                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
                                     <div className="lg:col-span-2">
                                         <h3 className="font-bold text-lg">
@@ -426,7 +416,6 @@ const BusCard = () => {
                                     </div>
                                 </div>
 
-                                {/* BUTTONS */}
                                 <div className="flex justify-end gap-3 mt-5 pt-4 border-t">
                                     <button
                                         onClick={() => toggleCard(cardKey)}
@@ -443,7 +432,6 @@ const BusCard = () => {
                                     </button>
                                 </div>
 
-                                {/* EXPANDED BUS DETAILS WITH WAITING TIMES */}
                                 {isExpanded && (
                                     <div className="mt-5 bg-gray-50 border rounded-xl p-4">
                                         {legs.map((leg, legIndex) => {
