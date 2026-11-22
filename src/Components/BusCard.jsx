@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+
+import React, { useEffect, useMemo, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { BusFront, Clock, ArrowRight } from "lucide-react";
@@ -258,7 +259,7 @@ const BusCard = () => {
             }
         };
 
-        loadData();
+        void loadData();
     }, []);
 
     const results = useMemo(() => {
@@ -372,6 +373,7 @@ const BusCard = () => {
                                 className="bg-white border border-gray-200 rounded-2xl shadow-sm p-5"
                             >
                                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+
                                     <div className="lg:col-span-2">
                                         <h3 className="font-bold text-lg">
                                             {firstBus.operatorName || "Bus Operator"}
@@ -388,34 +390,51 @@ const BusCard = () => {
                                         <p className="text-xl font-bold">
                                             {formatTime(journey.departure)}
                                         </p>
-                                        <p className="text-sm text-gray-500">{journey.from}</p>
+                                        <p className="text-sm text-gray-500">
+                                            {journey.from}
+                                        </p>
                                     </div>
 
                                     <div className="lg:col-span-3 text-center">
-                                        <p className="font-semibold">{journey.travelTime}</p>
+                                        <p className="font-semibold">
+                                            {journey.travelTime}
+                                        </p>
+
                                         <div className="flex items-center gap-2 my-2">
                                             <div className="flex-1 border-t border-dashed" />
                                             <BusFront size={18} className="text-teal-700" />
                                             <div className="flex-1 border-t border-dashed" />
                                         </div>
+
                                         <p className="text-xs text-gray-500">
-                                            Route: {journey.steps.join(" → ")}
+                                            {journey.type === "Connecting"
+                                                ? `${legs.length} bus changes`
+                                                : "Direct route"}
                                         </p>
                                     </div>
 
+                                    {/* ARRIVAL */}
                                     <div className="lg:col-span-2">
                                         <p className="text-xl font-bold">
                                             {formatTime(journey.arrival)}
                                         </p>
-                                        <p className="text-sm text-gray-500">{journey.to}</p>
+                                        <p className="text-sm text-gray-500">
+                                            {journey.to}
+                                        </p>
                                     </div>
 
+                                    {/* TOTAL FARE */}
                                     <div className="lg:col-span-3 lg:text-right">
-                                        <p className="text-2xl font-bold">₹ {journey.fare}</p>
-                                        <p className="text-xs text-gray-500">Total fare</p>
+                                        <p className="text-2xl font-bold">
+                                            ₹ {journey.fare}
+                                        </p>
+                                        <p className="text-xs text-gray-500">
+                                            Total fare
+                                        </p>
                                     </div>
                                 </div>
 
+                                {/* BUTTONS */}
                                 <div className="flex justify-end gap-3 mt-5 pt-4 border-t">
                                     <button
                                         onClick={() => toggleCard(cardKey)}
@@ -434,46 +453,89 @@ const BusCard = () => {
 
                                 {isExpanded && (
                                     <div className="mt-5 bg-gray-50 border rounded-xl p-4">
-                                        {legs.map((leg, legIndex) => {
-                                            const prevLeg = legs[legIndex - 1];
-                                            const waitMins = prevLeg
-                                                ? leg.departure - prevLeg.arrival
-                                                : 0;
 
-                                            return (
-                                                <div key={legIndex}>
-                                                    {prevLeg && (
-                                                        <div className="border-t border-gray-200 py-2 text-xs text-blue-700">
-                                                            <Clock size={12} className="inline mr-1" />
-                                                            Waiting time: {formatDuration(waitMins)}
-                                                        </div>
-                                                    )}
-                                                    <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-3 py-4">
-                                                        <div>
-                                                            <p className="font-bold">
-                                                                {leg.bus.operatorName || "Bus Operator"}
-                                                            </p>
-                                                            <p className="text-sm text-gray-600 mt-1">
-                                                                {resolveCityName(cities, leg.bus.origin)} → {resolveCityName(cities, leg.bus.destination)}
-                                                            </p>
-                                                        </div>
+                                        <div className="mb-5">
+                                            <h4 className="font-bold text-gray-800 mb-3">
+                                                Intermediate Stations
+                                            </h4>
 
-                                                        <div className="md:text-right">
-                                                            <p className="text-sm font-semibold">
-                                                                {formatTime(leg.departure)} - {formatTime(leg.arrival)}
-                                                            </p>
-                                                            <p className="font-bold text-teal-800 mt-1">
-                                                                ₹ {Number(leg.bus.fare) || 0}
-                                                            </p>
+                                            <div className="flex flex-wrap items-center gap-2">
+                                                {journey.steps.map((stop, stopIndex) => (
+                                                    <React.Fragment key={`${stop}-${stopIndex}`}>
+                                                        <span
+                                                            className={`px-3 py-1.5 rounded-full text-sm font-medium ${
+                                                                stopIndex === 0 ||
+                                                                stopIndex === journey.steps.length - 1
+                                                                    ? "bg-teal-100 text-teal-800"
+                                                                    : "bg-white border text-gray-700"
+                                                            }`}
+                                                        >
+                                                            {stop}
+                                                        </span>
+
+                                                        {stopIndex !== journey.steps.length - 1 && (
+                                                            <ArrowRight
+                                                                size={14}
+                                                                className="text-gray-400"
+                                                            />
+                                                        )}
+                                                    </React.Fragment>
+                                                ))}
+                                            </div>
+                                        </div>
+
+                                        <div className="border-t border-gray-200 pt-4">
+                                            {legs.map((leg, legIndex) => {
+                                                const prevLeg = legs[legIndex - 1];
+                                                const waitMins = prevLeg
+                                                    ? leg.departure - prevLeg.arrival
+                                                    : 0;
+
+                                                return (
+                                                    <div key={legIndex}>
+                                                        {prevLeg && (
+                                                            <div className="border-t border-gray-200 py-2 text-xs text-blue-700">
+                                                                <Clock size={12} className="inline mr-1" />
+                                                                Waiting time: {formatDuration(waitMins)}
+                                                            </div>
+                                                        )}
+
+                                                        <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-3 py-4">
+                                                            <div>
+                                                                <p className="font-bold">
+                                                                    {leg.bus.operatorName || "Bus Operator"}
+                                                                </p>
+
+                                                                <p className="text-sm text-gray-600 mt-1">
+                                                                    {resolveCityName(cities, leg.bus.origin)}
+                                                                    {" → "}
+                                                                    {resolveCityName(cities, leg.bus.destination)}
+                                                                </p>
+                                                            </div>
+
+                                                            <div className="md:text-right">
+                                                                <p className="text-sm font-semibold">
+                                                                    {formatTime(leg.departure)}
+                                                                    {" - "}
+                                                                    {formatTime(leg.arrival)}
+                                                                </p>
+
+                                                                <p className="font-bold text-teal-800 mt-1">
+                                                                    ₹ {Number(leg.bus.fare) || 0}
+                                                                </p>
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                </div>
-                                            );
-                                        })}
+                                                );
+                                            })}
 
-                                        <div className="border-t pt-3 flex justify-between font-semibold">
-                                            <span>Total journey fare</span>
-                                            <span className="text-teal-800">₹ {journey.fare}</span>
+                                            {/* TOTAL JOURNEY FARE */}
+                                            <div className="border-t pt-3 flex justify-between font-semibold">
+                                                <span>Total journey fare</span>
+                                                <span className="text-teal-800">
+                                                    ₹ {journey.fare}
+                                                </span>
+                                            </div>
                                         </div>
                                     </div>
                                 )}
