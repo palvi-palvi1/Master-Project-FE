@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import axios from "axios";
+import { API_BASE_URL } from "../config/api";
 
 import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
@@ -66,7 +67,7 @@ const Map = () => {
         let cancelled = false;
 
         axios
-            .post("http://localhost:3000/city/route-coordinates", { steps: journey.steps })
+            .post(`${API_BASE_URL}/city/route-coordinates`, { steps: journey.steps })
             .then(({ data: points = [] }) => {
                 if (cancelled || points.length < 2) return;
 

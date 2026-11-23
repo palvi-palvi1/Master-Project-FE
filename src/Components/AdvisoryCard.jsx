@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { AlertTriangle } from "lucide-react";
+import { API_BASE_URL } from "../config/api";
 
 const AdvisoryCard = ({ origin, destination }) => {
     const [advice, setAdvice] = useState(null);
@@ -8,7 +9,7 @@ const AdvisoryCard = ({ origin, destination }) => {
     useEffect(() => {
         if (!origin || !destination) return;
 
-        fetch("http://localhost:3000/api/travel-advisory-route", {
+        fetch(`${API_BASE_URL}/api/travel-advisory-route`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ origin, destination }),

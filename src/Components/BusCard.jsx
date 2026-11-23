@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { BusFront, Clock, ArrowRight } from "lucide-react";
+import { API_BASE_URL } from "../config/api";
 
 const MAX_WAIT_MINUTES = 250;
 
@@ -245,8 +246,8 @@ const BusCard = () => {
         const loadData = async () => {
             try {
                 const [busRes, cityRes] = await Promise.all([
-                    axios.get("http://localhost:3000/bus"),
-                    axios.get("http://localhost:3000/city")
+                    axios.get(`${API_BASE_URL}/bus`),
+                    axios.get(`${API_BASE_URL}/city`)
                 ]);
 
                 setBuses(Array.isArray(busRes.data) ? busRes.data : []);
