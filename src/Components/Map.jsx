@@ -21,6 +21,20 @@ const defaultIcon = L.icon({
 const LEG_COLORS = ["#2563eb", "#d97706", "#16a34a", "#9333ea", "#dc2626"];
 const clean = (v) => String(v ?? "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
 
+const getStreetRoute = async (coordinates) => {
+    const waypoints = coordinates.map(([lat, lon]) => `${lon},${lat}`).join(";");
+    const { data } = await axios.get(
+        `https://router.project-osrm.org/route/v1/driving/${waypoints}`,
+        { params: { overview: "full", geometries: "geojson", steps: false } }
+    );
+
+    if (data.code !== "Ok" || !data.routes?.[0]?.geometry?.coordinates?.length) {
+        throw new Error(data.message || "No street route found");
+    }
+
+    return data.routes[0].geometry.coordinates.map(([lon, lat]) => [lat, lon]);
+};
+
 const Map = () => {
     const mapRef = useRef(null);
     const mapInstance = useRef(null);
@@ -83,34 +97,65 @@ const Map = () => {
                     marker.bindPopup(`<strong>${pt.name}</strong>`).addTo(layers.current.markers);
                 });
 
-                (journey.legs || []).forEach((leg, i) => {
+                mapInstance.current.fitBounds(
+                    L.latLngBounds(points.map((point) => [point.lat, point.lon])),
+                    { padding: [50, 50] }
+                );
+
+                const streetRoutes = (journey.legs || []).map(async (leg, i) => {
                     const b = leg.bus;
-                    if (!b) return;
+                    if (!b) return null;
 
                     const inter = Array.isArray(b.intermediateStations)
                         ? b.intermediateStations
                         : String(b.intermediateStations || "").split(",");
 
-                    const coords = [b.origin, ...inter, b.destination]
-                        .map(findPt)
-                        .filter(Boolean)
-                        .map((p) => [p.lat, p.lon]);
+                    const stops = [b.origin, ...inter, b.destination];
+                    const matchedStops = stops.map(findPt);
 
-                    if (coords.length >= 2) {
-                        L.polyline(coords, {
-                            color: LEG_COLORS[i % LEG_COLORS.length],
+                    if (matchedStops.length < 2 || matchedStops.some((point) => !point)) {
+                        console.error(`Street route error: could not locate every stop for bus ${i + 1}`);
+                        return null;
+                    }
+
+                    return {
+                        index: i,
+                        bus: b,
+                        coordinates: await getStreetRoute(
+                            matchedStops.map((point) => [point.lat, point.lon])
+                        )
+                    };
+                });
+
+                Promise.allSettled(streetRoutes).then((results) => {
+                    if (cancelled) return;
+
+                    const routeBounds = [];
+                    results.forEach((result) => {
+                        if (result.status === "rejected") {
+                            console.error("Street route error:", result.reason);
+                            return;
+                        }
+
+                        const route = result.value;
+                        if (!route) return;
+
+                        routeBounds.push(...route.coordinates);
+                        L.polyline(route.coordinates, {
+                            color: LEG_COLORS[route.index % LEG_COLORS.length],
                             weight: 5,
                             opacity: 0.9
                         })
-                            .bindPopup(`<strong>Bus ${i + 1}:</strong> ${b.operatorName || "Bus"}`)
+                            .bindPopup(`<strong>Bus ${route.index + 1}:</strong> ${route.bus.operatorName || "Bus"}`)
                             .addTo(layers.current.routes);
+                    });
+
+                    if (routeBounds.length) {
+                        mapInstance.current.fitBounds(L.latLngBounds(routeBounds), {
+                            padding: [50, 50]
+                        });
                     }
                 });
-
-                mapInstance.current.fitBounds(
-                    L.latLngBounds(points.map((p) => [p.lat, p.lon])),
-                    { padding: [50, 50] }
-                );
             })
             .catch((err) => !cancelled && console.error("Route coordinates error:", err));
 
