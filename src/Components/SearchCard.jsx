@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { MapPin, Search } from "lucide-react";
 
-const API_URL = "https://onrender.com";
+const API_URL = "https://master-project-be.onrender.com";
 function SearchCard() {
     const [origin, setOrigin] = useState("");
     const [destination, setDestination] = useState("");
