@@ -169,7 +169,7 @@ const Map = () => {
         <div className="max-w-4xl mx-auto my-8 px-4">
             <div
                 ref={mapRef}
-                style={{ height: "370px", width: "100%" }}
+                style={{ height: "480px", width: "100%" }}
                 className="rounded-2xl shadow-md border border-gray-200 overflow-hidden z-0"
             />
         </div>
