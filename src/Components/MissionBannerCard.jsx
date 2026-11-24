@@ -11,7 +11,7 @@ const MissionBannerCard = () => {
                     </h2>
                     <p className="text-[#374151] text-sm md:text-base leading-relaxed">
                         Our mission is to make traveling through Himachal Pradesh safe, comfortable, and stress-free.
-                        We offer a wide range of bus options and interactive maps to help you plan your journey with ease.
+                        We offer a wide range of bus options and maps to help you plan your journey with ease.
                         Dedicated to complete customer satisfaction, we ensure every trip is seamless and reliable from start to finish.
                     </p>
                 </div>
