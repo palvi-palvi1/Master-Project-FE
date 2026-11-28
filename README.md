@@ -1,5 +1,5 @@
-Himachal Bus Finder – Frontend
-
+**Himachal Bus Finder – Frontend
+**
 About the Project
 
 Himachal Bus Finder is a React-based web application that helps users find bus routes across Himachal Pradesh. It provides a simple platform to search for buses between cities, explore direct and connecting journeys, view route details, and plan trips more conveniently.
