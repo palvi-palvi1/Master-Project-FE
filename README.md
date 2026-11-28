@@ -1,16 +1,39 @@
-# React + Vite
+Himachal Bus Finder – Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+About the Project
 
-Currently, two official plugins are available:
+Himachal Bus Finder is a React-based web application that helps users find bus routes across Himachal Pradesh. It provides a simple platform to search for buses between cities, explore direct and connecting journeys, view route details, and plan trips more conveniently.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Features
 
-## React Compiler
+City Search: Search and select origin and destination cities using autocomplete.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Bus Search: Find available direct and connecting bus routes.
 
-## Expanding the ESLint configuration
+Journey Details: View bus operators, departure and arrival times, fares, distance, and travel duration.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Interactive Maps: Visualise routes, stops, and journey paths using Leaflet and OpenStreetMap.
+
+AI Travel Advisory: Get AI-generated travel suggestions, packing tips, and road safety information for the selected route.
+
+Responsive Design: User-friendly interface for different screen sizes.
+
+Technologies Used
+
+React.js
+
+JavaScript
+
+Vite
+
+Tailwind CSS
+
+Axios
+
+React Router DOM
+
+Leaflet
+
+OpenStreetMap
+
+Lucide React
