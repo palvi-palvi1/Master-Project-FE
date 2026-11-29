@@ -1,3 +1,11 @@
+<img width="1792" height="888" alt="Screenshot 2026-11-29 at 10 28 52 PM" src="https://github.com/user-attachments/assets/e5a55a3b-cbe6-47df-82c5-01da20b3fae6" />
+<img width="1792" height="887" alt="Screenshot 2026-11-29 at 10 29 42 PM" src="https://github.com/user-attachments/assets/eec1c09a-2fe8-47cd-a773-2b89fc26c2bf" />
+<img width="1792" height="887" alt="Screenshot 2026-11-29 at 10 29 32 PM" src="https://github.com/user-attachments/assets/0ae47eae-a568-4f07-9f73-3a16d182b0af" />
+<img width="1792" height="889" alt="Screenshot 2026-11-29 at 10 28 42 PM" src="https://github.com/user-attachments/assets/724e163a-6c47-4051-9b4e-eabfbccc646f" />
+
+
+
+
 # Himachal Bus Finder – Frontend
 
 **About the Project**
